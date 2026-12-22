@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Claude Conjectures 미팅 자료</title>
+<style>
+:root{
+  --ground:#F6F7F9;
+  --card:#FFFFFF;
+  --fill:#F1F3F5;
+  --fill-hover:#E6E9EE;
+  --text:#111214;
+  --quiet:#5C626B;
+  --faint:#8E95A0;
+  --key:#111214;
+  --on-key:#FFFFFF;
+  --red:#C62828;
+  --red-bg:rgba(198,40,40,.10);
+  --amber:#A15C00;
+  --amber-bg:rgba(161,92,0,.11);
+  --green:#1B7A46;
+  --green-bg:rgba(27,122,70,.11);
+  --blue:#1D5BBF;
+  --blue-bg:rgba(29,91,191,.10);
+  --purple:#6B38B8;
+  --purple-bg:rgba(107,56,184,.10);
+  --shadow:0 12px 36px rgba(0,0,0,.16);
+  --radius-card:20px;
+  --radius-in:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#101114;
+    --card:#1B1D22;
+    --fill:rgba(255,255,255,.07);
+    --fill-hover:rgba(255,255,255,.12);
+    --text:#F4F5F7;
+    --quiet:#B0B6C2;
+    --faint:#7E8490;
+    --key:#F4F5F7;
+    --on-key:#111214;
+    --red:#FF7A7A;
+    --red-bg:rgba(255,122,122,.16);
+    --amber:#F7B955;
+    --amber-bg:rgba(247,185,85,.15);
+    --green:#5DD39E;
+    --green-bg:rgba(93,211,158,.15);
+    --blue:#7AA7FF;
+    --blue-bg:rgba(122,167,255,.16);
+    --purple:#C19EFF;
+    --purple-bg:rgba(193,158,255,.16);
+    --shadow:0 14px 40px rgba(0,0,0,.55);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--ground);color:var(--text);font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+body{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+
+.shell{max-width:1120px;margin:0 auto;padding:12px 16px 24px}
+@media (min-width:768px){.shell{padding:20px 28px 36px}}
+
+.top-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.top-head h1{margin:0;font-size:22px;line-height:1.25;letter-spacing:-0.02em;font-weight:700;text-wrap:balance}
+@media (min-width:768px){.top-head h1{font-size:26px}}
+.top-sub{margin:4px 0 0;font-size:13px;color:var(--quiet)}
+
+.nav-wrap{position:sticky;top:0;z-index:20;background:var(--ground);padding:8px 0 10px;margin:-4px 0 8px}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav::-webkit-scrollbar{display:none}
+.tab-btn{flex:0 0 auto;min-height:44px;padding:0 15px;border:0;border-radius:999px;background:var(--card);color:var(--quiet);font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:transform .12s ease-out,background .15s ease-out,color .15s ease-out}
+.tab-btn:active{transform:scale(.97)}
+.tab-btn.active{background:var(--key);color:var(--on-key)}
+.tab-count{font-size:12px;opacity:.78;font-weight:500}
+
+.panel{display:none}
+.panel.active{display:block}
+
+.grid-2{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:820px){.grid-2{grid-template-columns:1.15fr .85fr;gap:16px}}
+.grid-3{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+@media (min-width:768px){.grid-3{grid-template-columns:repeat(4,1fr);gap:12px}}
+.grid-partners{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:768px){.grid-partners{grid-template-columns:repeat(2,1fr);gap:14px}}
+
+.card{background:var(--card);border-radius:var(--radius-card);padding:18px 18px;margin-bottom:12px}
+@media (min-width:768px){.card{padding:22px 24px;margin-bottom:14px}}
+.card h2{margin:0 0 10px;font-size:17px;font-weight:700;letter-spacing:-0.015em}
+.card h3{margin:14px 0 8px;font-size:14px;font-weight:700;color:var(--text)}
+.card p{margin:0 0 10px;font-size:14px;line-height:1.58;color:var(--text)}
+.card p.quiet{color:var(--quiet);font-size:13px}
+
+.stat{background:var(--card);border-radius:var(--radius-card);padding:16px 18px}
+.stat .num{font-size:26px;font-weight:700;letter-spacing:-0.025em;line-height:1.1}
+.stat .unit{font-size:14px;font-weight:500;color:var(--quiet);margin-left:3px}
+.stat .lbl{font-size:12px;color:var(--quiet);margin-top:6px}
+
+.table-scroll{overflow-x:auto;min-width:0}
+table.cmp{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+table.cmp th{text-align:left;padding:9px 10px;color:var(--quiet);font-weight:600;font-size:12px;white-space:nowrap}
+table.cmp td{padding:11px 10px;vertical-align:top;line-height:1.45}
+table.cmp tr + tr td{border-top:1px solid var(--fill)}
+
+.badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.2;white-space:nowrap}
+.b-hi{background:var(--green-bg);color:var(--green)}
+.b-md{background:var(--blue-bg);color:var(--blue)}
+.b-lo{background:var(--fill);color:var(--quiet)}
+.b-ex{background:var(--amber-bg);color:var(--amber)}
+.b-sup{background:var(--purple-bg);color:var(--purple)}
+.b-warn{background:var(--red-bg);color:var(--red)}
+
+.check-list{display:flex;flex-direction:column;gap:4px}
+.check-row{display:flex;align-items:flex-start;gap:12px;padding:12px 10px;border-radius:var(--radius-in);cursor:pointer;min-height:48px;transition:background .12s ease-out}
+.check-row:hover{background:var(--fill)}
+.check-row:active{transform:scale(.99)}
+.chk-box{appearance:none;-webkit-appearance:none;flex:0 0 22px;width:22px;height:22px;margin:1px 0 0;border-radius:7px;border:1.5px solid var(--faint);background:transparent;display:grid;place-items:center;cursor:pointer;transition:background .12s ease-out,border-color .12s ease-out}
+.chk-box:checked{background:var(--key);border-color:var(--key)}
+.chk-box:checked::after{content:"";width:11px;height:6px;border-left:2px solid var(--on-key);border-bottom:2px solid var(--on-key);transform:rotate(-45deg) translateY(-1px)}
+.chk-body{flex:1;min-width:0}
+.chk-title{font-size:14px;font-weight:600;line-height:1.4}
+.chk-note{font-size:12px;color:var(--quiet);margin-top:2px;line-height:1.45}
+.check-row.done .chk-title{text-decoration:line-through;color:var(--quiet)}
+
+.controls{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.search-row{display:flex;gap:8px}
+.search-in{flex:1;min-width:0;min-height:44px;padding:0 14px;border:0;border-radius:var(--radius-in);background:var(--card);color:var(--text);font-size:14px;outline:none}
+.search-in:focus{box-shadow:0 0 0 2px var(--key)}
+.chip-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;padding-bottom:2px}
+.chip-row::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:36px;padding:0 12px;border:0;border-radius:999px;background:var(--card);color:var(--quiet);font-size:13px;font-weight:500;cursor:pointer;transition:transform .12s ease-out,background .12s ease-out}
+.chip:active{transform:scale(.97)}
+.chip.active{background:var(--key);color:var(--on-key);font-weight:600}
+
+.list-meta{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--quiet);margin:6px 4px 10px}
+.item-list{display:flex;flex-direction:column;gap:8px}
+.item-row{background:var(--card);border-radius:16px;padding:14px 14px 14px 16px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;transition:transform .12s ease-out,background .12s ease-out}
+.item-row:active{transform:scale(.99)}
+.item-main{flex:1;min-width:0}
+.item-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.item-id{font-size:12px;font-weight:700;color:var(--quiet)}
+.item-title{font-size:15px;font-weight:600;line-height:1.4;margin-bottom:4px}
+.item-en{font-size:12px;color:var(--quiet);line-height:1.4;margin-bottom:6px}
+.item-meta{font-size:12px;color:var(--quiet);display:flex;flex-wrap:wrap;gap:8px}
+
+.star-btn{flex:0 0 44px;width:44px;height:44px;border:0;border-radius:12px;background:var(--fill);color:var(--quiet);font-size:18px;cursor:pointer;display:grid;place-items:center;transition:transform .12s ease-out,background .12s ease-out,color .12s ease-out}
+.star-btn:active{transform:scale(.93)}
+.star-btn.on{background:var(--amber-bg);color:var(--amber)}
+
+.btn{min-height:44px;padding:0 16px;border:0;border-radius:var(--radius-in);background:var(--fill);color:var(--text);font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s ease-out,background .12s ease-out}
+.btn:active{transform:scale(.97)}
+.btn-key{background:var(--key);color:var(--on-key)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+.more-wrap{display:flex;justify-content:center;margin:14px 0 4px}
+
+.partner-card{background:var(--card);border-radius:var(--radius-card);padding:18px;display:flex;flex-direction:column;gap:8px}
+.partner-name{font-size:17px;font-weight:700}
+.partner-role{font-size:13px;color:var(--quiet)}
+.partner-desc{font-size:14px;line-height:1.55}
+.partner-foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+.note-area{width:100%;min-height:120px;padding:12px 14px;border:0;border-radius:var(--radius-in);background:var(--fill);color:var(--text);font-size:14px;line-height:1.5;resize:vertical;outline:none}
+.note-area:focus{box-shadow:0 0 0 2px var(--key)}
+
+.bar-list{display:flex;flex-direction:column;gap:8px}
+.bar-item{display:flex;flex-direction:column;gap:4px}
+.bar-head{display:flex;justify-content:space-between;font-size:13px}
+.bar-track{height:8px;background:var(--fill);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:var(--key);border-radius:999px}
+
+.kv-list{display:grid;gap:8px}
+.kv-row{display:grid;grid-template-columns:110px 1fr;gap:10px;font-size:13px;line-height:1.5}
+.kv-k{color:var(--quiet);font-weight:600}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);background:var(--key);color:var(--on-key);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .18s ease-out,transform .18s ease-out;z-index:80}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.46);z-index:50;display:none;align-items:flex-end;justify-content:center;padding:0}
+@media (min-width:720px){.backdrop{align-items:center;padding:24px}}
+.backdrop.open{display:flex}
+.sheet{background:var(--card);width:100%;max-width:720px;max-height:88vh;border-radius:24px 24px 0 0;display:flex;flex-direction:column;box-shadow:var(--shadow);overflow:hidden}
+@media (min-width:720px){.sheet{border-radius:24px;max-height:86vh}}
+.sheet-head{padding:16px 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--fill)}
+.sheet-body{padding:16px 18px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;flex:1}
+.sheet-title{font-size:18px;font-weight:700;line-height:1.35;margin:6px 0 6px}
+.sheet-sub{font-size:13px;color:var(--quiet);line-height:1.45;margin-bottom:14px}
+.box{background:var(--fill);border-radius:var(--radius-in);padding:12px 14px;margin-bottom:12px}
+.box-lbl{font-size:12px;font-weight:700;color:var(--quiet);margin-bottom:6px}
+.box p{margin:0;font-size:14px;line-height:1.6}
+.acc-wrap{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.acc-pill{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--card);color:var(--quiet)}
+details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--quiet);min-height:36px;display:flex;align-items:center}
+.empty{background:var(--card);border-radius:var(--radius-card);padding:28px 18px;text-align:center;color:var(--quiet);font-size:14px}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top-head">
+    <div>
+      <h1>Claude Conjectures 미팅 자료</h1>
+      <p class="top-sub">2026-12-22 정리 · Genome Gazing 270개 전수 · 12/23(수) 15:00 미팅 &amp; 이화 파트너 타진용</p>
+    </div>
+    <button class="btn" id="jumpShortlistBtn" type="button">내 후보 <span id="topPickCount">0</span></button>
+  </header>
+
+  <div class="nav-wrap">
+    <nav class="nav" role="tablist">
+      <button class="tab-btn active" data-tab="overview" type="button">개요·펀딩</button>
+      <button class="tab-btn" data-tab="rec" type="button">추천 후보 <span class="tab-count">58</span></button>
+      <button class="tab-btn" data-tab="all" type="button">전체 가설 <span class="tab-count">270</span></button>
+      <button class="tab-btn" data-tab="team" type="button">팀·파트너</button>
+      <button class="tab-btn" data-tab="agenda" type="button">내 후보·안건 <span class="tab-count" id="navPickCount">0</span></button>
+    </nav>
+  </div>
+
+  <!-- TAB 1: OVERVIEW -->
+  <section class="panel active" id="panel-overview">
+    <div class="grid-3" style="margin-bottom:12px">
+      <div class="stat">
+        <div class="num">$120K<span class="unit">+ $100K</span></div>
+        <div class="lbl">가설당 현금 + Claude 크레딧</div>
+      </div>
+      <div class="stat">
+        <div class="num">270<span class="unit">건</span></div>
+        <div class="lbl">Open 248 · 진행 중 18 · 지지됨 4</div>
+      </div>
+      <div class="stat">
+        <div class="num">58<span class="unit">건</span></div>
+        <div class="lbl">추천 후보 (상 13 · 중 45)</div>
+      </div>
+      <div class="stat">
+        <div class="num">2027.01<span class="unit">첫째 주</span></div>
+        <div class="lbl">상시 접수 · 첫 심사 시작</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <h2>Anthropic vs OpenAI 연구 지원 비교</h2>
+          <p class="quiet">OpenAI도 한국 지원 가능한 프로그램은 있지만 규모가 훨씬 작거나(무료 계정·소액 크레딧), 대규모 펀딩은 기관 주도라 가설별 오픈 폼이 아닙니다. 이번 추진은 Anthropic이 핵심입니다.</p>
+          <div class="table-scroll">
+            <table class="cmp">
+              <thead>
+                <tr>
+                  <th>프로그램</th>
+                  <th>지원 내용</th>
+                  <th>한국</th>
+                  <th>특징</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Claude Conjectures</strong><br><span class="badge b-hi">이번 펀딩 핵심</span></td>
+                  <td>현금 <strong>$120,000</strong><br>+ 크레딧 $100,000</td>
+                  <td>가능</td>
+                  <td>기관 공식 서명 + wet-lab 검증 필수. 가설당 1팀 선정.</td>
+                </tr>
+                <tr>
+                  <td><strong>Claude Team plan<br>for scientists</strong><br><span class="badge b-warn">신청 주의</span></td>
+                  <td>Standard $0/월<br>최대 25석 · 12개월</td>
+                  <td>가능</td>
+                  <td><strong>AI/ML·CS 정원 마감.</strong> 반드시 <strong>의학·생명과학</strong> 분야로 신청.</td>
+                </tr>
+                <tr>
+                  <td><strong>ChatGPT for Academic Researchers</strong></td>
+                  <td>Plus 3석 · 12개월 무료</td>
+                  <td>가능</td>
+                  <td>선착순 5만 팀. 최근 3년 논문 실적 필요(보조용).</td>
+                </tr>
+                <tr>
+                  <td><strong>OpenAI Researcher Access</strong></td>
+                  <td>API 크레딧 최대 $1,000</td>
+                  <td>가능</td>
+                  <td>분기 심사(3·6·9·12월). 규모 작음.</td>
+                </tr>
+                <tr>
+                  <td><strong>OpenAI Foundation<br>대형 펀딩</strong></td>
+                  <td>$100M~$200M급</td>
+                  <td>제한적</td>
+                  <td>대형 대학·기관 중심. 가설별 오픈 폼 아님.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>핵심 지원·지급 조건</h2>
+          <div class="kv-list">
+            <div class="kv-row"><div class="kv-k">지급 방식</div><div>선정·협약 후 인보이스 수령일 기준 30일 이내 <strong>USD 전액 일시 지급</strong></div></div>
+            <div class="kv-row"><div class="kv-k">입금 계좌</div><div>개인 계좌 불가. <strong>기관 공식 법인명의 국내 계좌</strong>(산학협력단) 필수</div></div>
+            <div class="kv-row"><div class="kv-k">간접비</div><div>총 $120,000 내 최대 $20,000 포함</div></div>
+            <div class="kv-row"><div class="kv-k">wet-lab 요건</div><div>랩 규모·인원 커트라인 없음. 선택한 가설 1건을 검증할 기본 장비·경험이면 충분</div></div>
+            <div class="kv-row"><div class="kv-k">공개 의무</div><div>음성 결과 포함 <strong>6개월 내 결과 공개</strong>(추가 지원 신청 가능)</div></div>
+            <div class="kv-row"><div class="kv-k">기재 금지</div><div>환자정보(PHI), DUA 제한 데이터, 미공개 발명 내용</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>실행 체크리스트</h2>
+          <p class="quiet">미팅하면서 바로 체크할 수 있어요. 체크 상태는 자동 저장됩니다.</p>
+          <div class="check-list" id="checklist"></div>
+        </div>
+
+        <div class="card">
+          <h2>챕터별 분포 (270건)</h2>
+          <div class="bar-list" id="chapterBars"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: RECOMMENDED 58 -->
+  <section class="panel" id="panel-rec">
+    <div class="controls">
+      <div class="search-row">
+        <input class="search-in" id="recSearch" type="search" placeholder="추천 후보 검색 (번호, 한글/영문 제목, 요약, 데이터)">
+      </div>
+      <div class="chip-row" id="recFitChips"></div>
+      <div class="chip-row" id="recCatChips"></div>
+      <div class="chip-row" id="recPartnerChips"></div>
+    </div>
+    <div class="list-meta">
+      <span id="recMeta">58건 표시</span>
+      <span class="quiet">카드를 눌러 상세 보기 · ☆로 내 후보 담기</span>
+    </div>
+    <div class="item-list" id="recList"></div>
+  </section>
+
+  <!-- TAB 3: ALL 270 -->
+  <section class="panel" id="panel-all">
+    <div class="controls">
+      <div class="search-row">
+        <input class="search-in" id="allSearch" type="search" placeholder="전체 270건 검색 (번호, 한글/영문 제목, 요약, 접근번호)">
+      </div>
+      <div class="chip-row" id="allStatusChips"></div>
+      <div class="chip-row" id="allSecChips"></div>
+    </div>
+    <div class="list-meta">
+      <span id="allMeta">270건</span>
+      <span class="quiet">진행 중 18 · 지지됨 4건은 신청 제외</span>
+    </div>
+    <div class="item-list" id="allList"></div>
+    <div class="more-wrap"><button class="btn" id="allMoreBtn" type="button">더 보기</button></div>
+  </section>
+
+  <!-- TAB 4: TEAM & PARTNERS -->
+  <section class="panel" id="panel-team">
+    <div class="card">
+      <h2>권장 추진 구조 (3각 협업)</h2>
+      <p><strong>이정무 교수(이대서울병원 PI · 임상)</strong> + <strong>김가경 박사(유전체·멀티오믹스·AI 검증)</strong> + <strong>이화여대·의대 wet-lab 파트너(실험 검증)</strong></p>
+      <p class="quiet">무소속 개인이나 영리기업(싸이토젠 등) 소속 단독 지원은 제한에 걸립니다. 이대서울병원 비영리 기관 PI로 대표 지원하고, 김가경 박사님은 공동 연구진으로 참여하는 구조가 깔끔합니다.</p>
+    </div>
+
+    <div class="grid-partners">
+      <div class="partner-card">
+        <div class="partner-name">임가영 교수</div>
+        <div class="partner-role">이화여대 생명과학과 · kylim@ewha.ac.kr · 02-3277-4245</div>
+        <div class="partner-desc">2026년 3월 부임(IBS·KIST 출신). CRISPR·AI 유래 염기교정기·미토콘드리아 DNA 편집 전공(NAR 2026). 자연의 유전자 편집자들(60건) 가설군과 직결.</div>
+        <div class="partner-foot">
+          <span class="badge b-hi">1순위 · 유전자 편집</span>
+          <button class="btn" type="button" data-filter-partner="임가영">매칭 후보 보기</button>
+        </div>
+      </div>
+
+      <div class="partner-card">
+        <div class="partner-name">이상혁 교수</div>
+        <div class="partner-role">이화여대 생명과학과 · sanghyuk@ewha.ac.kr · 02-3277-2888</div>
+        <div class="partner-desc">시스템생물학연구소장. RNA 선택적 스플라이싱·CRISPR 스크린·암 유전체·간독성 예측. HSP70 trans-splicing[144], MITD1[322] 등과 정면 매칭.</div>
+        <div class="partner-foot">
+          <span class="badge b-hi">RNA 스플라이싱</span>
+          <button class="btn" type="button" data-filter-partner="이상혁">매칭 후보 보기</button>
+        </div>
+      </div>
+
+      <div class="partner-card">
+        <div class="partner-name">최지수 교수</div>
+        <div class="partner-role">이대 의대 생화학교실(마곡) · moverm0210@ewha.ac.kr · 02-6986-6307</div>
+        <div class="partner-desc">같은 마곡 캠퍼스. 유전체 변이 발굴·분자기전·기능연구 전공. Fanzor 융합[283], ADAR retrocopy[304], 신생 중복[152], MC38[290] 협업 적합.</div>
+        <div class="partner-foot">
+          <span class="badge b-md">마곡 캠퍼스</span>
+          <button class="btn" type="button" data-filter-partner="최지수">매칭 후보 보기</button>
+        </div>
+      </div>
+
+      <div class="partner-card">
+        <div class="partner-name">이대 의대 미생물학교실</div>
+        <div class="partner-role">임재향 · 윤주천 · 우소연 교수 (마곡)</div>
+        <div class="partner-desc">jlim19 / jcyoon / soyounwoo@ewha.ac.kr. 장내 세균 CRISPR 스페이서[131], Cas13a rRNA 검출[238], 선천면역 RNase L[26] 등 미생물·바이러스·면역 검증.</div>
+        <div class="partner-foot">
+          <span class="badge b-md">미생물·면역</span>
+          <button class="btn" type="button" data-filter-partner="미생물">매칭 후보 보기</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2>김가경 박사 (DayZero 팀 · 공동 연구진 후보)</h2>
+      <div class="kv-list">
+        <div class="kv-row"><div class="kv-k">최근 경력</div><div>싸이토젠 수석연구원(2025.03–2026.12), 전 테라젠바이오 이사·마크로젠 차장</div></div>
+        <div class="kv-row"><div class="kv-k">학력·전문</div><div>성균관대(SAIHST) 분자의과학 박사. 20년차 임상 유전체(scRNA-seq, WGS, 멀티오믹스)·액체생검·AI 에이전트 검증</div></div>
+        <div class="kv-row"><div class="kv-k">실적·활동</div><div>SCI(E) 20편+, Sci Data 1저자, ML4H 2026 1저자/교신, NVIDIA x FastCampus Agentic AI 우승, 가짜연구소 AutoBioX 발표</div></div>
+        <div class="kv-row"><div class="kv-k">연락·일정</div><div>irobii@naver.com · 12/23(수) 15:00 Zoom 미팅 예정</div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-key" type="button" data-filter-partner="김가경">김가경 박사 매칭 후보 보기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: SHORTLIST & AGENDA -->
+  <section class="panel" id="panel-agenda">
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <h2>내 후보 목록 (<span id="shortlistCnt">0</span>건)</h2>
+          <p class="quiet">추천 후보나 전체 가설에서 ☆를 눌러 담은 주제들이 자동으로 모입니다.</p>
+          <div id="shortlistWrap"></div>
+          <div class="btn-row">
+            <button class="btn btn-key" id="toggleSummaryBtn" type="button">요약 텍스트 보기</button>
+            <a class="btn" href="prompt:Claude Conjectures 미팅 자료에서 내가 담아 둔 후보와 메모를 확인해서 파트너 컨택 메일 초안 잡아줘.">피클에 메일 초안 요청</a>
+          </div>
+          <div id="summaryBoxWrap" style="display:none;margin-top:12px">
+            <div class="box-lbl" style="margin-bottom:6px">길게 눌러 복사하세요</div>
+            <textarea class="note-area" id="summaryOut" readonly style="min-height:130px;user-select:text;-webkit-user-select:text"></textarea>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h2>12/23(수) 15:00 Zoom 미팅 안건</h2>
+          <div class="kv-list">
+            <div class="kv-row"><div class="kv-k">1. 본 주제</div><div>DayZero(A01) 랄프톤 후속 연구 방향 확정 (췌장 CT·병리 WSI 제외 사유 공유)</div></div>
+            <div class="kv-row"><div class="kv-k">2. Conjectures</div><div>김가경 박사님 wet-lab/드라이랩 가능 범위 확인 및 공동 참여 의사 타진</div></div>
+            <div class="kv-row"><div class="kv-k">3. 후보 압축</div><div>공공 RNA-seq·WGS 선행 분석 가능한 [144], [304], [152], [290] 우선 검토</div></div>
+            <div class="kv-row"><div class="kv-k">4. 행정 역할</div><div>이대서울병원 산학협력단 서명·Claude Team 계정 신청·이화 파트너 컨택</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>자유 회의 메모</h2>
+          <textarea class="note-area" id="meetingNote" placeholder="미팅 중 결정 사항, 파트너 코멘트, 다음 액션을 적어 두세요. 자동 저장됩니다."></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div id="modalBadges" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="star-btn" id="modalStarBtn" type="button" aria-label="내 후보 담기">☆</button>
+        <button class="btn" id="modalCloseBtn" type="button">닫기</button>
+      </div>
+    </div>
+    <div class="sheet-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  const DATA = window.CONJECTURES || [];
+  const BY_ID = Object.fromEntries(DATA.map(x => [x.id, x]));
+
+  const CHECKLIST = [
+    {id:'chk_team', title:'Claude Team plan for scientists 신청', note:'AI/ML·CS 정원 마감. 연구 분야를 반드시 의학·생명과학(Medicine / Life Sciences)으로 기재'},
+    {id:'chk_org', title:'산학협력단 Organization Acknowledgement 서명 확인', note:'서명 전에는 심사하지 않음. 1회 서명으로 여러 가설 지원에 공통 사용'},
+    {id:'chk_zoom', title:'12/23(수) 15:00 김가경 박사님 Zoom 미팅', note:'드라이랩/wet-lab 역할 분담, 후보 2~3개 압축, 이대서울병원 PI 구조 합의'},
+    {id:'chk_partner', title:'이화여대·의대 wet-lab 파트너 컨택', note:'임가영(유전자 편집), 이상혁(RNA 스플라이싱), 최지수(생화학), 미생물학교실'},
+    {id:'chk_plan', title:'가설별 실험계획서 초안 작성', note:'찬·반 판별 가능한 설계, 6개월 내 공개 계획, 제한 데이터(PHI/DUA) 제외'},
+    {id:'chk_submit', title:'2027년 1월 첫째 주 심사 전 제출', note:'상시 접수지만 첫 심사 배치에 맞추는 것이 유리'},
+  ];
+
+  const CHAPTERS = [
+    ["자연의 유전자 편집자들", 60],
+    ["새 뉴클레오타이드와 유전암호", 44],
+    ["스플라이싱의 새로운 발견", 43],
+    ["게놈 재배열과 염색체 생물학", 33],
+    ["이동성 DNA와 유전자 전달", 33],
+    ["세포 복잡성의 기원", 33],
+    ["동물 및 인간 생물학", 21],
+    ["중심 원리의 확장", 3],
+  ];
+
+  const CATS = ["전체", "유전자 편집", "RNA 스플라이싱", "인간 질환·면역·암", "미생물·바이러스", "미토콘드리아·대사"];
+  const PARTNER_FILTERS = ["전체", "임가영", "이상혁", "최지수", "김가경", "이정무", "미생물"];
+
+  let state = {
+    tab: sessionStorage.getItem('cc_tab') || 'overview',
+    recFit: '전체',
+    recCat: '전체',
+    recPartner: '전체',
+    recQ: '',
+    allStatus: '전체',
+    allSec: '전체',
+    allQ: '',
+    allLimit: 50,
+    modalId: null,
+  };
+
+  function getPick(id){ return localStorage.getItem('pick_' + id) === '1'; }
+  function setPick(id, on){
+    if(on) localStorage.setItem('pick_' + id, '1');
+    else localStorage.removeItem('pick_' + id);
+    updatePickCounts();
+  }
+  function getMemo(id){ return localStorage.getItem('memo_' + id) || ''; }
+  function setMemo(id, txt){
+    if(txt && txt.trim()) localStorage.setItem('memo_' + id, txt);
+    else localStorage.removeItem('memo_' + id);
+  }
+  function getShortlisted(){ return DATA.filter(x => getPick(x.id)); }
+
+  function toast(msg){
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
+  function esc(s){
+    return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  function fitBadge(fit){
+    if(fit === '상') return '<span class="badge b-hi">적합도 상</span>';
+    if(fit === '중') return '<span class="badge b-md">적합도 중</span>';
+    if(fit === '제외') return '<span class="badge b-ex">신청 제외</span>';
+    return '<span class="badge b-lo">적합도 하</span>';
+  }
+  function stBadge(st, stKo){
+    if(st === 'supported') return '<span class="badge b-sup">지지됨</span>';
+    if(st === 'testing') return '<span class="badge b-ex">진행 중</span>';
+    return '<span class="badge b-lo">Open</span>';
+  }
+
+  function switchTab(tab){
+    state.tab = tab;
+    sessionStorage.setItem('cc_tab', tab);
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+    if(tab === 'agenda') renderShortlist();
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+
+  function updatePickCounts(){
+    const n = getShortlisted().length;
+    document.getElementById('topPickCount').textContent = n;
+    document.getElementById('navPickCount').textContent = n;
+    document.getElementById('shortlistCnt').textContent = n;
+  }
+
+  function renderChecklist(){
+    const wrap = document.getElementById('checklist');
+    wrap.innerHTML = CHECKLIST.map(c => {
+      const done = localStorage.getItem(c.id) === '1';
+      return `<label class="check-row ${done?'done':''}">
+        <input class="chk-box" type="checkbox" data-cid="${c.id}" ${done?'checked':''}>
+        <div class="chk-body">
+          <div class="chk-title">${esc(c.title)}</div>
+          <div class="chk-note">${esc(c.note)}</div>
+        </div>
+      </label>`;
+    }).join('');
+    wrap.querySelectorAll('input[type=checkbox]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        if(inp.checked) localStorage.setItem(inp.dataset.cid, '1');
+        else localStorage.removeItem(inp.dataset.cid);
+        inp.closest('.check-row').classList.toggle('done', inp.checked);
+      });
+    });
+  }
+
+  function renderChapterBars(){
+    const wrap = document.getElementById('chapterBars');
+    wrap.innerHTML = CHAPTERS.map(([name, cnt]) => {
+      const pct = Math.round(cnt / 60 * 100);
+      return `<div class="bar-item">
+        <div class="bar-head"><span>${esc(name)}</span><strong>${cnt}</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+      </div>`;
+    }).join('');
+  }
+
+  function makeChips(containerId, values, current, onClick){
+    const el = document.getElementById(containerId);
+    el.innerHTML = values.map(v => `<button class="chip ${v===current?'active':''}" type="button" data-val="${esc(v)}">${esc(v)}</button>`).join('');
+    el.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => onClick(b.dataset.val)));
+  }
+
+  function matchesPartner(item, p){
+    if(p === '전체') return true;
+    const text = item.partner || '';
+    if(p === '미생물') return /임재향|윤주천|우소연|미생물/.test(text);
+    return text.includes(p);
+  }
+
+  function rowHtml(item, showPrio){
+    const picked = getPick(item.id);
+    const hasMemo = !!getMemo(item.id).trim();
+    const meta = [];
+    if(item.partner) meta.push('파트너: ' + item.partner);
+    else meta.push(item.sec);
+    meta.push(`데이터 ${item.db_cnt}블록 · 접근번호 ${item.acc_cnt}`);
+    if(hasMemo) meta.push('메모 있음');
+    return `<div class="item-row" data-id="${item.id}">
+      <div class="item-main">
+        <div class="item-top">
+          <span class="item-id">${showPrio && item.prio < 999 ? '#' + item.prio + ' · ' : ''}[${item.id}]</span>
+          ${fitBadge(item.fit)}
+          ${item.st !== 'open' ? stBadge(item.st, item.st_ko) : ''}
+          ${item.cat ? `<span class="badge b-lo">${esc(item.cat)}</span>` : ''}
+        </div>
+        <div class="item-title">${esc(item.t_ko)}</div>
+        <div class="item-en">${esc(item.t_en)}</div>
+        <div class="item-meta">${meta.map(m => `<span>${esc(m)}</span>`).join('')}</div>
+      </div>
+      <button class="star-btn ${picked?'on':''}" type="button" data-star="${item.id}" aria-label="내 후보 담기">${picked?'★':'☆'}</button>
+    </div>`;
+  }
+
+  function bindListEvents(container){
+    container.querySelectorAll('.item-row').forEach(row => {
+      row.addEventListener('click', e => {
+        const star = e.target.closest('[data-star]');
+        if(star){
+          e.stopPropagation();
+          const id = star.dataset.star;
+          const next = !getPick(id);
+          setPick(id, next);
+          star.classList.toggle('on', next);
+          star.textContent = next ? '★' : '☆';
+          toast(next ? `[${id}] 내 후보에 담았어요` : `[${id}] 제외했어요`);
+          return;
+        }
+        openModal(row.dataset.id);
+      });
+    });
+  }
+
+  function renderRec(){
+    makeChips('recFitChips', ['전체', '상', '중'], state.recFit, v => { state.recFit = v; renderRec(); });
+    makeChips('recCatChips', CATS, state.recCat, v => { state.recCat = v; renderRec(); });
+    makeChips('recPartnerChips', PARTNER_FILTERS, state.recPartner, v => { state.recPartner = v; renderRec(); });
+
+    const q = state.recQ.trim().toLowerCase();
+    const list = DATA.filter(x => {
+      if(x.fit !== '상' && x.fit !== '중') return false;
+      if(state.recFit !== '전체' && x.fit !== state.recFit) return false;
+      if(state.recCat !== '전체' && x.cat !== state.recCat) return false;
+      if(!matchesPartner(x, state.recPartner)) return false;
+      if(q){
+        const hay = `${x.id} ${x.t_ko} ${x.t_en} ${x.s_ko} ${x.partner} ${x.reason} ${x.cat}`.toLowerCase();
+        if(!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    document.getElementById('recMeta').textContent = `${list.length}건 표시 (상 ${list.filter(x=>x.fit==='상').length} · 중 ${list.filter(x=>x.fit==='중').length})`;
+    const wrap = document.getElementById('recList');
+    wrap.innerHTML = list.length ? list.map(x => rowHtml(x, true)).join('') : '<div class="empty">조건에 맞는 추천 후보가 없어요.</div>';
+    bindListEvents(wrap);
+  }
+
+  function renderAll(){
+    makeChips('allStatusChips', ['전체', 'Open', '진행 중', '지지됨'], state.allStatus, v => { state.allStatus = v; state.allLimit = 50; renderAll(); });
+    makeChips('allSecChips', ['전체', ...CHAPTERS.map(c => c[0])], state.allSec, v => { state.allSec = v; state.allLimit = 50; renderAll(); });
+
+    const q = state.allQ.trim().toLowerCase();
+    const list = DATA.filter(x => {
+      if(state.allStatus !== '전체' && x.st_ko !== state.allStatus) return false;
+      if(state.allSec !== '전체' && x.sec !== state.allSec) return false;
+      if(q){
+        const accStr = x.dbs.map(d => d.a.join(' ')).join(' ');
+        const hay = `${x.id} ${x.t_ko} ${x.t_en} ${x.s_ko} ${x.partner} ${x.sec} ${accStr}`.toLowerCase();
+        if(!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    const shown = list.slice(0, state.allLimit);
+    document.getElementById('allMeta').textContent = `${shown.length} / ${list.length}건 표시`;
+    const wrap = document.getElementById('allList');
+    wrap.innerHTML = shown.length ? shown.map(x => rowHtml(x, false)).join('') : '<div class="empty">검색 결과가 없어요.</div>';
+    bindListEvents(wrap);
+    const moreBtn = document.getElementById('allMoreBtn');
+    moreBtn.style.display = list.length > shown.length ? 'inline-flex' : 'none';
+    moreBtn.textContent = `더 보기 (${list.length - shown.length}건 남음)`;
+  }
+
+  function renderShortlist(){
+    const list = getShortlisted();
+    const wrap = document.getElementById('shortlistWrap');
+    if(!list.length){
+      wrap.innerHTML = '<div class="empty" style="background:var(--fill)">아직 담아 둔 후보가 없어요.<br>추천 후보 탭에서 ☆를 눌러 보세요.</div>';
+      return;
+    }
+    wrap.innerHTML = `<div class="item-list">${list.map(x => rowHtml(x, true)).join('')}</div>`;
+    bindListEvents(wrap);
+    wrap.querySelectorAll('[data-star]').forEach(btn => {
+      btn.addEventListener('click', () => setTimeout(renderShortlist, 10));
+    });
+  }
+
+  function openModal(id){
+    const item = BY_ID[id];
+    if(!item) return;
+    state.modalId = id;
+    const picked = getPick(id);
+    const starBtn = document.getElementById('modalStarBtn');
+    starBtn.classList.toggle('on', picked);
+    starBtn.textContent = picked ? '★' : '☆';
+
+    document.getElementById('modalBadges').innerHTML = `
+      <span class="item-id">[${item.id}]</span>
+      ${fitBadge(item.fit)}
+      ${stBadge(item.st, item.st_ko)}
+      ${item.cat ? `<span class="badge b-lo">${esc(item.cat)}</span>` : ''}
+    `;
+
+    const dbsHtml = item.dbs.length ? item.dbs.map(d => `
+      <div class="box">
+        <div class="box-lbl">${esc(d.h || '데이터 블록')}${d.ac ? ` · 접근번호 ${d.ac}건` : ''}</div>
+        <p style="font-size:13px">${esc(d.d)}</p>
+        ${d.a && d.a.length ? `<div class="acc-wrap">${d.a.map(a => `<span class="acc-pill">${esc(a)}</span>`).join('')}${d.ac > d.a.length ? `<span class="acc-pill">+${d.ac - d.a.length}</span>` : ''}</div>` : ''}
+      </div>
+    `).join('') : '<p class="quiet">연결된 데이터 블록 정보가 없습니다.</p>';
+
+    document.getElementById('modalBody').innerHTML = `
+      <div class="sheet-title">${esc(item.t_ko)}</div>
+      <div class="sheet-sub">${esc(item.t_en)} · ${esc(item.sec)}${item.tester ? ` · 진행 기관: ${esc(item.tester)}` : ''}</div>
+
+      ${item.reason ? `<div class="box"><div class="box-lbl">추천 이유</div><p>${esc(item.reason)}</p></div>` : ''}
+      ${item.partner || item.exp ? `<div class="box"><div class="box-lbl">파트너 매칭 · 예상 실험 성격</div><p>${item.partner ? `<strong>${esc(item.partner)}</strong><br>` : ''}${esc(item.exp)}</p></div>` : ''}
+
+      <div class="box">
+        <div class="box-lbl">한글 요약</div>
+        <p>${esc(item.s_ko || '번역 요약 없음')}</p>
+      </div>
+
+      ${item.s_en ? `<details style="margin-bottom:12px"><summary>영문 원문 요약 보기</summary><div class="box"><p style="font-size:13px">${esc(item.s_en)}</p></div></details>` : ''}
+
+      <h3 style="margin:14px 0 8px;font-size:14px">제공 데이터 (${item.db_cnt}블록 · 접근번호 ${item.acc_cnt}건)</h3>
+      ${dbsHtml}
+
+      <div class="box">
+        <div class="box-lbl">내 미팅 메모 (자동 저장)</div>
+        <textarea class="note-area" id="modalMemo" placeholder="파트너 코멘트, 실험 가능 여부, 질문 사항을 적어 두세요." style="min-height:84px;background:var(--card)">${esc(getMemo(id))}</textarea>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn-key" href="${esc(item.url)}" target="_blank" rel="noopener">Anthropic 원문 페이지 열기</a>
+      </div>
+    `;
+
+    const memoEl = document.getElementById('modalMemo');
+    memoEl.addEventListener('input', () => setMemo(id, memoEl.value));
+
+    const bd = document.getElementById('modalBackdrop');
+    bd.classList.add('open');
+    bd.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeModal(){
+    const bd = document.getElementById('modalBackdrop');
+    bd.classList.remove('open');
+    bd.setAttribute('aria-hidden', 'true');
+    state.modalId = null;
+    if(state.tab === 'rec') renderRec();
+    if(state.tab === 'all') renderAll();
+    if(state.tab === 'agenda') renderShortlist();
+  }
+
+  // Bind global controls
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  document.getElementById('jumpShortlistBtn').addEventListener('click', () => switchTab('agenda'));
+  document.getElementById('recSearch').addEventListener('input', e => { state.recQ = e.target.value; renderRec(); });
+  document.getElementById('allSearch').addEventListener('input', e => { state.allQ = e.target.value; state.allLimit = 50; renderAll(); });
+  document.getElementById('allMoreBtn').addEventListener('click', () => { state.allLimit += 50; renderAll(); });
+  document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+  document.getElementById('modalBackdrop').addEventListener('click', e => { if(e.target.id === 'modalBackdrop') closeModal(); });
+  document.getElementById('modalStarBtn').addEventListener('click', () => {
+    if(!state.modalId) return;
+    const next = !getPick(state.modalId);
+    setPick(state.modalId, next);
+    const b = document.getElementById('modalStarBtn');
+    b.classList.toggle('on', next);
+    b.textContent = next ? '★' : '☆';
+    toast(next ? `[${state.modalId}] 내 후보에 담았어요` : `[${state.modalId}] 제외했어요`);
+  });
+
+  document.querySelectorAll('[data-filter-partner]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.recPartner = btn.dataset.filterPartner;
+      state.recFit = '전체';
+      state.recCat = '전체';
+      state.recQ = '';
+      document.getElementById('recSearch').value = '';
+      switchTab('rec');
+      renderRec();
+    });
+  });
+
+  const meetingNote = document.getElementById('meetingNote');
+  meetingNote.value = localStorage.getItem('meeting_note') || '';
+  meetingNote.addEventListener('input', () => {
+    if(meetingNote.value.trim()) localStorage.setItem('meeting_note', meetingNote.value);
+    else localStorage.removeItem('meeting_note');
+  });
+
+  document.getElementById('toggleSummaryBtn').addEventListener('click', () => {
+    const wrap = document.getElementById('summaryBoxWrap');
+    const out = document.getElementById('summaryOut');
+    const picks = getShortlisted();
+    const lines = ['[Claude Conjectures 미팅 후보 정리]', ''];
+    if(!picks.length) lines.push('- 담긴 후보 없음');
+    else {
+      picks.forEach(x => {
+        lines.push(`- [${x.id}] ${x.t_ko} (${x.partner || x.sec})`);
+        lines.push(`  ${x.url}`);
+        const m = getMemo(x.id).trim();
+        if(m) lines.push(`  메모: ${m}`);
+      });
+    }
+    const mn = (localStorage.getItem('meeting_note') || '').trim();
+    if(mn){ lines.push('', '[회의 메모]', mn); }
+    out.value = lines.join('\n');
+    wrap.style.display = 'block';
+    out.focus();
+    out.select();
+    toast('아래 텍스트를 길게 눌러 복사하세요');
+  });
+
+  // Init
+  renderChecklist();
+  renderChapterBars();
+  renderRec();
+  renderAll();
+  updatePickCounts();
+  switchTab(state.tab);
+})();
+</script>
+</body>
+</html>
